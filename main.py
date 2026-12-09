@@ -33,6 +33,7 @@ def problems(text):
         ("  " not in text, "proof must not contain a double space"),
         (text == text.strip(), "proof must not start or end with whitespace"),
         (len(text.split()) <= 25, "proof is %d words; the gate allows at most 25" % len(text.split())),
+        (all(ch.isprintable() for ch in text), "proof must contain only printable characters"),
     ]
     return [message for passed, message in rules if not passed]
 
